@@ -1,0 +1,13 @@
+{% extends "base.html" %}
+{% block title %}Gantt{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">{{ project.name }} Gantt Chart</h1>
+<div class="panel">
+    {% for task in tasks %}
+        <div class="gantt-row">
+            <div class="gantt-label">{{ task.title }}<br><span>{{ task.start_date }} to {{ task.due_date }}</span></div>
+            <div class="gantt-bar-wrap"><div class="gantt-bar status-{{ task.status }}" style="width: {{ task.progress_duration|add:5 }}%">{{ task.get_status_display }}</div></div>
+        </div>
+    {% empty %}<p class="text-muted">No task timeline available.</p>{% endfor %}
+</div>
+{% endblock %}

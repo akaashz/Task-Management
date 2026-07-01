@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Calendar{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Calendar Scheduling</h1>
+<div class="panel">
+    <table class="table align-middle">
+        <thead><tr><th>Date</th><th>Task</th><th>Project</th><th>Assignee</th><th>Status</th></tr></thead>
+        <tbody>
+        {% for task in tasks %}
+            <tr><td>{{ task.due_date }}</td><td><a href="{% url 'tasks:task_detail' task.pk %}">{{ task.title }}</a></td><td>{{ task.project.name }}</td><td>{{ task.assignee|default:"Unassigned" }}</td><td>{{ task.get_status_display }}</td></tr>
+        {% empty %}<tr><td colspan="5" class="text-muted">No scheduled tasks.</td></tr>{% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

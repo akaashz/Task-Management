@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+    <div>
+        <h1 class="h3 mb-1">Dashboard</h1>
+        <p class="text-muted mb-0">{{ role|title }} workspace for projects, tasks, deadlines, and activity.</p>
+    </div>
+    <a class="btn btn-primary" href="{% url 'tasks:project_create' %}">Create Project</a>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-2"><div class="metric"><span>Total Users</span><strong>{{ stats.total_users }}</strong></div></div>
+    <div class="col-md-2"><div class="metric"><span>Active Projects</span><strong>{{ stats.active_projects }}</strong></div></div>
+    <div class="col-md-2"><div class="metric"><span>Completed</span><strong>{{ stats.completed_projects }}</strong></div></div>
+    <div class="col-md-2"><div class="metric"><span>Active Tasks</span><strong>{{ stats.active_tasks }}</strong></div></div>
+    <div class="col-md-2"><div class="metric"><span>Done Tasks</span><strong>{{ stats.completed_tasks }}</strong></div></div>
+    <div class="col-md-2"><div class="metric"><span>Deadline Alerts</span><strong>{{ stats.deadline_alerts }}</strong></div></div>
+</div>
+
+<div class="row g-4">
+    <section class="col-xl-6">
+        <div class="panel">
+            <h2 class="h5">Projects</h2>
+            <div class="list-group list-group-flush">
+                {% for project in projects %}
+                    <a class="list-group-item list-group-item-action d-flex justify-content-between" href="{{ project.get_absolute_url }}">
+                        <span>{{ project.name }}</span><span class="badge text-bg-secondary">{{ project.get_status_display }}</span>
+                    </a>
+                {% empty %}<p class="text-muted mb-0">No projects yet.</p>{% endfor %}
+            </div>
+        </div>
+    </section>
+    <section class="col-xl-6">
+        <div class="panel">
+            <h2 class="h5">Assigned Tasks</h2>
+            <div class="list-group list-group-flush">
+                {% for task in assigned_tasks %}
+                    <a class="list-group-item list-group-item-action" href="{% url 'tasks:task_detail' task.pk %}">
+                        <strong>{{ task.title }}</strong>
+                        <span class="text-muted"> - {{ task.project.name }} - due {{ task.due_date }}</span>
+                    </a>
+                {% empty %}<p class="text-muted mb-0">No assigned tasks.</p>{% endfor %}
+            </div>
+        </div>
+    </section>
+    <section class="col-xl-6">
+        <div class="panel">
+            <h2 class="h5">Recent Activity</h2>
+            {% for item in recent_activity %}
+                <div class="border-bottom py-2">{{ item.message }} <span class="text-muted">{{ item.created_at }}</span></div>
+            {% empty %}<p class="text-muted mb-0">No activity yet.</p>{% endfor %}
+        </div>
+    </section>
+    <section class="col-xl-6">
+        <div class="panel">
+            <h2 class="h5">Unread Notifications</h2>
+            {% for note in notifications %}
+                <div class="border-bottom py-2">{{ note.message }}</div>
+            {% empty %}<p class="text-muted mb-0">No unread notifications.</p>{% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}

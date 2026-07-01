@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+
+{% block title %}Profile{% endblock %}
+
+{% block content %}
+<section class="form-panel">
+    <h1>Profile</h1>
+    {% if user.profile.profile_photo %}
+        <img class="profile-photo" src="{{ user.profile.profile_photo.url }}" alt="Profile photo">
+    {% endif %}
+    <form method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+        {{ form.non_field_errors }}
+
+        {% for field in form %}
+            <label>
+                <span>{{ field.label }}</span>
+                {{ field }}
+                {{ field.errors }}
+            </label>
+        {% endfor %}
+
+        <div class="actions">
+            <button class="button primary" type="submit">Save Profile</button>
+            <a class="button" href="{% url 'accounts:password_change' %}">Change Password</a>
+        </div>
+    </form>
+</section>
+
+<section class="panel mt-4">
+    <h2 class="h5">Assigned Projects</h2>
+    {% for membership in assigned_projects %}
+        <a class="d-block border-bottom py-2" href="{{ membership.project.get_absolute_url }}">{{ membership.project.name }} - {{ membership.get_role_display }}</a>
+    {% empty %}<p class="text-muted">No assigned projects.</p>{% endfor %}
+</section>
+
+<section class="panel mt-4">
+    <h2 class="h5">Assigned Tasks and Productivity</h2>
+    <div class="row g-3 mb-3">
+        <div class="col-md-4"><div class="metric"><span>Assigned</span><strong>{{ productivity.assigned }}</strong></div></div>
+        <div class="col-md-4"><div class="metric"><span>Completed</span><strong>{{ productivity.completed }}</strong></div></div>
+        <div class="col-md-4"><div class="metric"><span>Overdue</span><strong>{{ productivity.overdue }}</strong></div></div>
+    </div>
+    {% for task in assigned_tasks %}
+        <a class="d-block border-bottom py-2" href="{% url 'tasks:task_detail' task.pk %}">{{ task.title }} - {{ task.get_status_display }}</a>
+    {% empty %}<p class="text-muted">No assigned tasks.</p>{% endfor %}
+</section>
+{% endblock %}

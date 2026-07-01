@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Kanban{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">{{ project.name }} Kanban Board</h1>
+<div class="kanban-board">
+    {% for status,tasks in columns.items %}
+        <section class="kanban-column">
+            <h2 class="h6">{{ status|title }}</h2>
+            {% for task in tasks %}
+                <div class="kanban-card">
+                    <a class="fw-bold" href="{% url 'tasks:task_detail' task.pk %}">{{ task.title }}</a>
+                    <div class="small text-muted">{{ task.assignee|default:"Unassigned" }} - {{ task.get_priority_display }}</div>
+                    <form method="post" action="{% url 'tasks:task_status_update' task.pk %}" class="mt-2">
+                        {% csrf_token %}
+                        <input type="hidden" name="next" value="{% url 'tasks:kanban' project.pk %}">
+                        <select class="form-select form-select-sm" name="status" onchange="this.form.submit()">
+                            {% for value,label in statuses %}
+                                <option value="{{ value }}" {% if task.status == value %}selected{% endif %}>{{ label }}</option>
+                            {% endfor %}
+                        </select>
+                    </form>
+                </div>
+            {% empty %}<p class="text-muted small">No tasks.</p>{% endfor %}
+        </section>
+    {% endfor %}
+</div>
+{% endblock %}

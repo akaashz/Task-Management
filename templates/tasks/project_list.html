@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Projects{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3">Projects</h1>
+    <a class="btn btn-primary" href="{% url 'tasks:project_create' %}">Create Project</a>
+</div>
+<div class="row g-3">
+    {% for project in projects %}
+        <div class="col-lg-4">
+            <div class="card h-100">
+                <div class="card-body">
+                    <h2 class="h5"><a href="{{ project.get_absolute_url }}">{{ project.name }}</a></h2>
+                    <p class="text-muted">{{ project.description|truncatewords:24 }}</p>
+                    <div class="progress mb-3"><div class="progress-bar" style="width: {{ project.completion_percentage }}%">{{ project.completion_percentage }}%</div></div>
+                    <span class="badge text-bg-secondary">{{ project.get_status_display }}</span>
+                    <span class="badge text-bg-light">{{ project.total_tasks }} tasks</span>
+                </div>
+            </div>
+        </div>
+    {% empty %}<p class="text-muted">No projects found.</p>{% endfor %}
+</div>
+{% endblock %}

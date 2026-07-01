@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Reports{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Reporting and Analytics</h1>
+<div class="row g-3 mb-4">
+    <div class="col-md-3"><div class="metric"><span>Tasks Completed</span><strong>{{ tasks_completed }}</strong></div></div>
+    <div class="col-md-3"><div class="metric"><span>Average Completion</span><strong>{{ average_completion_time|default:"-" }}</strong></div></div>
+    <div class="col-md-3"><div class="metric"><span>Overdue Tasks</span><strong>{{ overdue_tasks }}</strong></div></div>
+</div>
+<div class="row g-4">
+    <section class="col-xl-6 panel">
+        <h2 class="h5">Project Progress Reports</h2>
+        {% for project in project_reports %}
+            <div class="border-bottom py-2">{{ project.name }} - {{ project.completed_tasks }}/{{ project.total_tasks }} tasks complete</div>
+        {% empty %}<p class="text-muted">No projects.</p>{% endfor %}
+    </section>
+    <section class="col-xl-6 panel">
+        <h2 class="h5">Team Performance Reports</h2>
+        {% for member in team_performance %}
+            <div class="border-bottom py-2">{{ member.username }} - {{ member.completed_count }}/{{ member.assigned_count }} complete</div>
+        {% empty %}<p class="text-muted">No team data.</p>{% endfor %}
+    </section>
+</div>
+{% endblock %}

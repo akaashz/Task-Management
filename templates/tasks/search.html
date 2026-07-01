@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Search{% endblock %}
+{% block content %}
+<h1 class="h3 mb-3">Search and Filtering</h1>
+<form class="panel row g-3 mb-4" method="get">
+    <div class="col-md-3"><input class="form-control" name="q" value="{{ query }}" placeholder="Project, task, user, priority"></div>
+    <div class="col-md-2"><select class="form-select" name="status"><option value="">Status</option>{% for v,l in statuses %}<option value="{{ v }}">{{ l }}</option>{% endfor %}</select></div>
+    <div class="col-md-2"><select class="form-select" name="priority"><option value="">Priority</option>{% for v,l in priorities %}<option value="{{ v }}">{{ l }}</option>{% endfor %}</select></div>
+    <div class="col-md-2"><select class="form-select" name="assignee_id"><option value="">Assignee</option>{% for item in users %}<option value="{{ item.pk }}">{{ item.username }}</option>{% endfor %}</select></div>
+    <div class="col-md-2"><input class="form-control" type="date" name="due_date"></div>
+    <div class="col-md-1"><button class="btn btn-primary w-100">Go</button></div>
+</form>
+<div class="panel">
+    {% for task in tasks %}
+        <a class="d-block border-bottom py-2" href="{% url 'tasks:task_detail' task.pk %}">{{ task.title }} - {{ task.project.name }} - {{ task.get_priority_display }}</a>
+    {% empty %}<p class="text-muted mb-0">No results.</p>{% endfor %}
+</div>
+{% endblock %}
